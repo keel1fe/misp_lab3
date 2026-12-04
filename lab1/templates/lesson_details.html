@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:720px;">
+    <h2 style="font-size:22px; margin-bottom:16px;">{{ lesson.title }}</h2>
+    <table style="width:100%; font-size:14px; border-collapse:collapse;">
+        <tr><td style="padding:8px 0; color:#6B7280; width:180px;">ID</td><td>{{ lesson.video_id }}</td></tr>
+        <tr> <td style="padding:8px 0; color:#6B7280;">Преподаватель</td>
+        <td>{{ lesson.author.fio if lesson.author else "Не указан" }}</td></tr>
+        <tr><td style="padding:8px 0; color:#6B7280;">Курс</td><td>{{ lesson.course }}</td></tr>
+        {% if lesson.description %}
+        <tr><td style="padding:8px 0; color:#6B7280;">Описание</td><td>{{ lesson.description }}</td></tr>
+        {% endif %}
+        {% if lesson.video_url %}
+        <tr><td style="padding:8px 0; color:#6B7280;">Ссылка на видео</td>
+            <td><a href="{{ lesson.video_url }}" style="color:#2563EB;">{{ lesson.video_url }}</a></td></tr>
+        {% endif %}
+        <tr><td style="padding:8px 0; color:#6B7280;">Просмотров</td><td>{{ lesson.views }}</td></tr>
+        <tr><td style="padding:8px 0; color:#6B7280;">Статус</td><td>{{ lesson.status }}</td></tr>
+        <tr><td style="padding:8px 0; color:#6B7280;">Дата</td><td>{{ lesson.date }}</td></tr>
+    </table>
+</div>
+<div style="margin-top:24px; display:flex; gap:16px;">
+    <a href="/lessons" class="btn-secondary">← Назад к библиотеке</a>
+    <a href="/lessons/new" class="btn-primary">➕ Добавить ещё урок</a>
+</div>
+{% endblock %}

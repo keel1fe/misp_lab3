@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="background:#EFF6FF; border-radius:8px; padding:12px 16px;
+            font-size:13px; color:#1E40AF; margin-bottom:20px;
+            display:flex; align-items:center; gap:8px;">
+    <span>🔗</span>
+    <span>Видео загружаются через API онлайн-школы. Укажите ссылку на видео или ID урока из LMS.</span>
+</div>
+
+<div class="card" style="max-width:900px;">
+    <form method="post" action="/lessons/new" enctype="multipart/form-data">
+
+        <!-- Зона загрузки файла -->
+        <div style="border:2px dashed #D1D5DB; border-radius:12px;
+                    padding:48px 20px; text-align:center; margin-bottom:24px;
+                    background:#FAFBFC; cursor:pointer;">
+            <div style="font-size:44px; margin-bottom:12px;">🎥</div>
+            <div style="font-size:15px; font-weight:600; color:#1A1A1A; margin-bottom:6px;">
+                Нажмите для выбора файла
+            </div>
+            <div style="font-size:13px; color:#6B7280; margin-bottom:6px;">
+                или перетащите видео сюда
+            </div>
+            <div style="font-size:12px; color:#9CA3AF;">
+                Поддерживаются форматы: MP4, MOV (до 2 ГБ)
+            </div>
+            <input type="file" name="video_file" accept="video/mp4,video/quicktime"
+                   style="display:none;">
+        </div>
+
+        <!-- Название урока -->
+        <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:13px; font-weight:500;
+                   color:#4B5563; margin-bottom:6px;">Название урока</label>
+            <input type="text" name="title" required
+                   placeholder="Например: Основы акварели"
+                   style="width:100%; padding:12px 14px; border:1px solid #D1D5DB;
+                   border-radius:8px; font-size:14px;">
+        </div>
+
+        <!-- Описание -->
+        <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:13px; font-weight:500;
+                   color:#4B5563; margin-bottom:6px;">Описание (опционально)</label>
+            <textarea name="description" rows="3"
+                      placeholder="Краткое описание урока..."
+                      style="width:100%; padding:12px 14px; border:1px solid #D1D5DB;
+                      border-radius:8px; font-size:14px; font-family:inherit;
+                      resize:vertical;"></textarea>
+        </div>
+
+        <!-- Курс -->
+        <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:13px; font-weight:500;
+                   color:#4B5563; margin-bottom:6px;">Курс</label>
+            <select name="course" required
+                    style="width:100%; padding:12px 14px; border:1px solid #D1D5DB;
+                    border-radius:8px; font-size:14px; background:white;">
+                <option value="Акварель">Акварель</option>
+                <option value="Масло">Масло</option>
+                <option value="Карандаш">Карандаш</option>
+                <option value="Пастель">Пастель</option>
+                <option value="Композиция">Композиция</option>
+            </select>
+        </div>
+
+        <!-- Ссылка на видео -->
+        <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:13px; font-weight:500;
+                   color:#4B5563; margin-bottom:6px;">Ссылка на видео (из API школы)</label>
+            <input type="url" name="video_url"
+                   placeholder="https://school-art.ru/api/video/12345"
+                   style="width:100%; padding:12px 14px; border:1px solid #D1D5DB;
+                   border-radius:8px; font-size:14px;">
+            <div style="font-size:12px; color:#9CA3AF; margin-top:6px;">
+                Видео хранится на сервере школы, мы получаем к нему доступ через API
+            </div>
+        </div>
+
+        <!-- Скрытое поле: просмотры (можно задать вручную через отдельное поле) -->
+        <input type="hidden" name="views" value="0">
+
+        <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:24px;">
+            <a href="/lessons" class="btn-secondary">Отмена</a>
+            <button type="submit" class="btn-primary">Добавить урок</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

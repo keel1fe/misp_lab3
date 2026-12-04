@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:12px;
+            padding:32px; max-width:640px;">
+    <h2 style="font-size:22px; color:#991B1B; margin-bottom:12px;">🚫 Доступ отклонён</h2>
+    <p style="font-size:15px; color:#7F1D1D; line-height:1.6;">{{ message }}</p>
+    <p style="font-size:13px; color:#9CA3AF; margin-top:16px;">
+        Код причины: <code>{{ reason }}</code>
+    </p>
+</div>
+<div style="margin-top:24px; display:flex; gap:16px;">
+    <a href="/lessons" class="btn-secondary">← В библиотеку</a>
+    <a href="/lessons/new" class="btn-primary">Попробовать снова</a>
+</div>
+{% endblock %}

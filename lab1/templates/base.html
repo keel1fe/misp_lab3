@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика видеоуроков — {{ title }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+        }
+        .app-container { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 260px; background-color: #F9FAFB;
+            border-right: 1px solid #E5E7EB; padding: 24px 16px; flex-shrink: 0;
+        }
+        .logo {
+            font-size: 20px; font-weight: 700; color: #000;
+            margin-bottom: 32px; padding: 0 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .nav-menu { display: flex; flex-direction: column; gap: 8px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 12px; border-radius: 8px;
+            color: #4B5563; font-size: 15px; font-weight: 500;
+            text-decoration: none; transition: all 0.2s;
+        }
+        .nav-item:hover { background-color: #F3F4F6; color: #1F2937; }
+        .nav-item.active { background-color: #EFF6FF; color: #2563EB; }
+        .main-content { flex: 1; padding: 32px 40px; overflow-y: auto; }
+        .header {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 32px;
+        }
+        .page-title h1 { font-size: 24px; font-weight: 600; color: #000; margin-bottom: 4px; }
+        .page-title p { color: #6B7280; font-size: 14px; }
+        .user-menu { display: flex; align-items: center; gap: 16px; }
+        .user-avatar {
+            display: flex; align-items: center; gap: 10px;
+            cursor: pointer; padding: 6px 12px;
+            border-radius: 40px; background-color: #F3F4F6;
+        }
+        .user-avatar span:first-child {
+            width: 36px; height: 36px; background-color: #2563EB;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; font-weight: 600;
+        }
+        .logout-btn { color: #6B7280; text-decoration: none; font-size: 14px; }
+        .btn-primary {
+            background-color: #2563EB; color: white; border: none;
+            padding: 10px 20px; border-radius: 8px; font-size: 14px;
+            font-weight: 500; cursor: pointer; text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover { background-color: #1D4ED8; }
+        .btn-secondary {
+            background-color: white; color: #4B5563;
+            border: 1px solid #D1D5DB; padding: 10px 20px;
+            border-radius: 8px; font-size: 14px; cursor: pointer;
+            text-decoration: none; display: inline-block;
+        }
+        .btn-secondary:hover { background-color: #F9FAFB; }
+        .section-title {
+            font-size: 18px; font-weight: 600;
+            color: #000; margin: 24px 0 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span>🎨</span>
+                <span>Аналитика видеоуроков</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-item {% if active == 'index' %}active{% endif %}">
+                    <span>🏠</span><span>Главная</span>
+                </a>
+                <a href="/stats" class="nav-item {% if active == 'stats' %}active{% endif %}">
+                    <span>📊</span><span>Статистика</span>
+                </a>
+                <a href="/lessons" class="nav-item {% if active == 'lessons' %}active{% endif %}">
+                    <span>🎬</span><span>Библиотека видео</span>
+                </a>
+                <a href="/lessons/new" class="nav-item {% if active == 'new' %}active{% endif %}">
+                    <span>➕</span><span>Добавить урок</span>
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="header">
+                <div class="page-title">
+                    <h1>{{ title }}</h1>
+                    <p>Модуль аналитики видеоуроков онлайн-школы живописи</p>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <span>АИ</span><span>Иванова А.</span>
+                    </div>
+                    <a href="#" class="logout-btn">Выход</a>
+                </div>
+            </div>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
